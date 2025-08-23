@@ -10,8 +10,9 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
 
   React.useEffect(() => {
+    console.log(isAuthenticated, "isAuthenticated");
     if (!isAuthenticated) {
-      router.push("/login");
+      // router.push("/login");
     }
   }, [isAuthenticated, router]);
 

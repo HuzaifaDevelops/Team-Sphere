@@ -1,6 +1,16 @@
 "use client";
 
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
+import {
+  Calendar,
+  ChartLine,
+  Home,
+  Inbox,
+  LayoutDashboard,
+  Search,
+  Settings,
+  UserPlus,
+  Users,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -12,28 +22,29 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import Link from "next/link";
 
 // Menu items.
 const items = [
   {
-    title: "Home",
-    url: "#",
-    icon: Home,
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: LayoutDashboard,
   },
   {
-    title: "Inbox",
-    url: "#",
-    icon: Inbox,
+    title: "Employees",
+    url: "/dashboard/employees",
+    icon: Users,
   },
   {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
+    title: "Recruitment",
+    url: "/dashboard/recruitment",
+    icon: UserPlus,
   },
   {
-    title: "Search",
-    url: "#",
-    icon: Search,
+    title: "Performance",
+    url: "/dashboard/performance",
+    icon: ChartLine,
   },
   {
     title: "Settings",
@@ -46,17 +57,17 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
+        <SidebarGroup className="p-4">
+          <SidebarGroupLabel>LOGO </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="space-y-3">
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <a href={item.url}>
+                    <Link href={item.url} className="py-4">
                       <item.icon />
-                      <span>{item.title}</span>
-                    </a>
+                      <span className="">{item.title}</span>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

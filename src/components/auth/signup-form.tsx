@@ -18,6 +18,9 @@ import {
   AlertCircle,
   Check,
 } from "lucide-react";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -34,6 +37,7 @@ export function SignupForm() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const router = useRouter();
   const validatePassword = (password: string) => {
     const requirements = {
       length: password.length >= 8,
@@ -74,11 +78,26 @@ export function SignupForm() {
       return;
     }
 
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      console.log("Signup attempt:", formData);
-    }, 2000);
+    axios
+      .post("/api/auth/signup", formData)
+      .then((response) => {
+        toast.success("Account created successfully");
+        router.push("/login");
+      })
+      .catch((err) => {
+        if (err.response.data.error === "User already exists") {
+          setErrors((prev) => ({ ...prev, email: "User already exists" }));
+        }
+        console.log(err);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+    // // Simulate API call
+    // setTimeout(() => {
+    //   setIsLoading(false);
+    //   console.log("Signup attempt:", formData);
+    // }, 2000);
   };
 
   const handleInputChange = (field: string, value: string) => {

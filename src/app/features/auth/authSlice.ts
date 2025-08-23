@@ -9,6 +9,12 @@ const initialState: AuthState = {
     isAuthenticated: false,
     token: null
 }
+
+const savedToken = localStorage.getItem("token");
+if (savedToken) {
+    initialState.isAuthenticated = true;
+    initialState.token = savedToken;
+}
 const authSlice = createSlice({
     name: "auth",
     initialState,

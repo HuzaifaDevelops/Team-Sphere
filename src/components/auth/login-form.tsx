@@ -12,6 +12,8 @@ import Link from "next/link";
 import { useDispatch } from "react-redux";
 import { login } from "@/app/features/auth/authSlice";
 import { useRouter } from "next/navigation";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,12 +43,20 @@ export function LoginForm() {
       return;
     }
 
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      router.push("/dashboard");
-      console.log("Login attempt:", formData);
-    }, 1500);
+    axios
+      .post("/api/auth/login", formData)
+      .then((response) => {
+        localStorage.setItem("token", response.data.token);
+        dispatch(login(response.data.token));
+        router.push("/dashboard");
+        toast.success("Login successful");
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const handleInputChange = (field: string, value: string) => {

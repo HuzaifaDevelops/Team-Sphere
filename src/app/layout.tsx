@@ -6,6 +6,7 @@ import { store } from "./store/store";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import ReduxProvider from "./Provider";
 import { AppSidebar } from "@/components/app-sidebar";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Toaster />
         <ReduxProvider>{children}</ReduxProvider>
       </body>
     </html>
